@@ -188,6 +188,20 @@ div[data-testid="stForm"] {border-radius: 20px; padding: 22px;}
 div[data-testid="stRadio"] > label p {font-weight: 700; font-size: 1.08rem;}
 div[data-testid="stRadio"] label p {font-size: 1.02rem;}
 div[role="radiogroup"] label {padding: 6px 0;}
+.hero h1, .parada h2 {overflow-wrap: normal; word-break: normal; hyphens: manual;}
+/* Telas estreitas e zoom alto: tudo diminui e o balão fica embaixo da Gotinha */
+@media (max-width: 380px) {
+  .hero {padding: 22px 16px;}
+  .hero h1 {font-size: 1.5rem;}
+  .hero .gota-grande {width: 112px; height: 112px;}
+  .hero .gota-grande svg {width: 84px; height: 94px;}
+  .fala {flex-direction: column; gap: 4px;}
+  .fala .quem svg {width: 56px; height: 63px;}
+  .parada {padding: 16px;}
+  .parada h2 {font-size: 1.3rem;}
+  .picto {font-size: 1.9rem;}
+  .numero, .ranking .numero {font-size: 2.6rem;}
+}
 </style>
 """
 
