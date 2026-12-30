@@ -4,6 +4,8 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from gotinha import desenho
+
 PASTA_DADOS = Path(__file__).parent / "data"
 
 st.set_page_config(page_title="A viagem da Gotinha em Belém", page_icon="💧", layout="centered")
@@ -22,6 +24,7 @@ PARADAS = [
             "Depois, ela viaja por canos, embaixo das ruas, até as casas. "
             "Mas no caminho tem vazamentos e ligações irregulares, os famosos “gatos”."
         ),
+        "humor": "preocupada",
         "figura": "💧",
         "total": 10,
         "conta_quem": "chega",  # pinta as gotas que chegam, não as que se perdem
@@ -38,6 +41,7 @@ PARADAS = [
             "A água que chega vai para as torneiras. É com ela que a gente bebe, "
             "cozinha e toma banho. Mas nem todo mundo em Belém recebe água pela rede."
         ),
+        "humor": "feliz",
         "figura": "🧑",
         "total": 10,
         "conta_quem": "valor",
@@ -54,6 +58,7 @@ PARADAS = [
             "Depois que a gente usa a água, ela fica suja e vira esgoto. "
             "O certo é o esgoto ir por canos, a rede de esgoto, para longe das casas."
         ),
+        "humor": "eca",
         "figura": "🏠",
         "total": 4,
         "conta_quem": "valor",
@@ -70,6 +75,7 @@ PARADAS = [
             "No fim da viagem, o esgoto deveria passar por outra estação, que limpa a "
             "água antes de ela voltar para a natureza. Em Belém, isso acontece com pouca água."
         ),
+        "humor": "triste",
         "figura": "🪣",
         "total": 4,
         "conta_quem": "valor",
@@ -126,12 +132,15 @@ CSS = """
 .block-container {padding-top: 2rem; max-width: 760px;}
 .hero {background: linear-gradient(160deg, #0b4f7c 0%, #1683c4 55%, #1f9e96 100%);
   color: #fff; border-radius: 24px; padding: 30px 26px 26px; margin-bottom: 16px; text-align: center;}
-.hero .gota-grande {font-size: 4.2rem; line-height: 1; display: block; margin-bottom: 8px;}
+.hero .gota-grande {display: flex; align-items: center; justify-content: center; width: 156px; height: 156px; margin: 0 auto 14px; border-radius: 50%; background: radial-gradient(circle, #ffffff 0%, #e6f5ff 100%); box-shadow: 0 6px 18px rgba(0,0,0,.2);}
 .hero h1 {color: #fff; font-size: 2.05rem; line-height: 1.2; margin: 0 0 10px; padding: 0;}
 .hero p {color: #eef7ff; font-size: 1.1rem; margin: 0 auto; max-width: 560px;}
 .fala {display: flex; gap: 12px; align-items: flex-start; margin: 16px 0;}
-.fala .quem {font-size: 2.6rem; line-height: 1; flex: 0 0 auto;}
-.balao {background: rgba(30,136,212,.12); border: 1px solid rgba(30,136,212,.3);
+.fala .quem {flex: 0 0 auto; margin-top: -6px;}
+.gotinha-svg {display: block; overflow: visible;}
+.hero .gotinha-svg, .resultado .gotinha-svg {margin: 0 auto 6px;}
+.hero .gotinha-svg {margin-top: 6px;}
+.balao {align-self: center; background: rgba(30,136,212,.12); border: 1px solid rgba(30,136,212,.3);
   border-radius: 4px 20px 20px 20px; padding: 12px 16px; font-size: 1.06rem;}
 .balao b.nome {display: block; font-size: .85rem; color: #1e88d4; margin-bottom: 2px;}
 .mapa {display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px;}
@@ -198,9 +207,9 @@ def carregar_indicadores():
     return pd.read_csv(PASTA_DADOS / "indicadores.csv", dtype={"ano_referencia": str})
 
 
-def gotinha(texto, nome="Gotinha"):
+def gotinha(texto, humor="ola", nome="Gotinha"):
     return (
-        f'<div class="fala"><span class="quem" aria-hidden="true">💧</span>'
+        f'<div class="fala"><span class="quem">{desenho(humor, 78)}</span>'
         f'<div class="balao"><b class="nome">{nome}</b>{texto}</div></div>'
     )
 
@@ -253,7 +262,7 @@ def mostrar_parada(n, p, ind):
   <div class="picto-leg"><span>{p['figura']} {sim} {leg_sim}</span>
     <span class="nao">{p['figura']} {total - sim} {leg_nao}</span></div>
   <p class="frase">{escape(ind['frase'])}</p>
-  {gotinha(escape(ind['por_que_importa']))}
+  {gotinha(escape(ind['por_que_importa']), p['humor'])}
   <div class="numeros">
     <div class="tit">📊 Os números de verdade</div>
     {barra("Belém", ind['valor'], cor, meta)}
@@ -276,7 +285,7 @@ def mostrar_ranking(n, r):
   <h2><span class="e" aria-hidden="true">🏆</span>E Belém, como está?</h2>
   <p class="historia">Um instituto comparou o saneamento das 100 maiores cidades do Brasil.
   Quanto mais perto do 1º lugar, melhor.</p>
-  <div class="numero">{posicao}º<small> lugar de 100</small></div>
+  <div class="destaque">{desenho("surpresa", 84)}<div class="numero">{posicao}º<small> lugar de 100</small></div></div>
   <p class="frase">{escape(r['frase'])}</p>
   <div class="regua" role="img" aria-label="Belém está na posição {posicao} de 100">
     <div class="ponto" style="left:{posicao - 0.5}%" aria-hidden="true">💧</div>
@@ -296,12 +305,12 @@ tem_ranking = "ranking" in indicadores.index
 html(
     """
 <div class="hero">
-  <span class="gota-grande" aria-hidden="true">💧</span>
+  <span class="gota-grande">GOTA_GRANDE</span>
   <h1>Você sabe como está o saneamento em Belém?</h1>
   <p>Saneamento é ter água limpa em casa e um destino seguro para o esgoto.
   Venha com a Gotinha descobrir, com números oficiais, como isso funciona em Belém do Pará.</p>
 </div>
-"""
+""".replace("GOTA_GRANDE", desenho("ola", 120))
 )
 html(
     gotinha(
@@ -338,7 +347,8 @@ st.header("🧠 Desafio da Gotinha")
 html(
     gotinha(
         "Viu só? A água faz uma viagem longa. Quando ela se perde no caminho ou volta suja "
-        "para o rio, a cidade toda perde. Agora, mostre o que você aprendeu: são 5 perguntas!"
+        "para o rio, a cidade toda perde. Agora, mostre o que você aprendeu: são 5 perguntas!",
+        "pensativa",
     )
 )
 
@@ -357,7 +367,8 @@ if enviado:
             acertos, "Que tal reler a viagem e tentar de novo?"
         )
         html(
-            f'<div class="resultado"><div class="numero">{acertos} de {len(QUIZ)}</div>'
+            f'<div class="resultado">{desenho("comemorando" if acertos >= 3 else "animando", 110)}'
+            f'<div class="numero">{acertos} de {len(QUIZ)}</div>'
             f"<p class='frase' style='margin-top:8px'>Você acertou {acertos} de {len(QUIZ)}. {recado}</p></div>"
         )
         for i, (q, r) in enumerate(zip(QUIZ, respostas), start=1):
