@@ -1,0 +1,68 @@
+# Gerenciamento e evolução
+
+O manual (p. 26 a 28) exige escolher ao menos um item e apresentar os documentos de evolução e gerenciamento.
+
+**Itens escolhidos:** Evolução do projeto e Controle de configuração com GitHub.
+
+## Evolução: Extensionista II para III
+| Na Extensionista II | Na Extensionista III | Motivo |
+|---|---|---|
+| Só um protótipo de baixa fidelidade, sem dados | Página publicada, com dados reais | A implantação é obrigatória na última extensionista |
+| Sem UML | Diagramas de caso de uso, atividades e implantação | Comentário da professora |
+| Público: população e gestores | Público: moradores com dificuldade de entender os números | Foco na inclusão digital |
+| ETL e banco de dados | CSV versionado | Uma pessoa só, e poucos indicadores não precisam disso |
+| Atualização automática | Atualização manual, com data da consulta | Os dados oficiais não mudam com frequência que justifique |
+| Influência em políticas públicas | Fora do escopo | Não seria possível comprovar |
+| Vários indicadores e resíduos | 3 ou 4 indicadores de água e esgoto | Viabilidade e clareza |
+| Fonte: SNIS | Fonte: SINISA | O SINISA sucedeu o SNIS |
+| Sem conteúdo educativo | Explicações simples e quiz | Inclusão digital |
+| Sem teste com pessoas | Avaliação por formulário | Gerar resultado real |
+
+## Controle de configuração
+- **Repositório:** `tnleite/saneamento-belem`. Link: https://github.com/tnleite/saneamento-belem
+- **O que versionar:** `03-app/`, `02-documentacao/`, `README.md`, `.gitignore`. Arquivos com nome, RU ou dados de participantes ficam fora.
+- **Fluxo:** uma só branch (`main`). Envio com o Git. Cada tarefa vira um commit, com mensagem simples, como `Adiciona o quiz`
+- **Versões:** criar tag `v1.0` na primeira publicação e `v1.1` depois das melhorias da avaliação
+- **Evidência:** print do histórico de commits para o trabalho final
+
+## Quem, o quê, quando, como e por quê
+O manual pede que o projeto responda a essas perguntas para cada atividade. O responsável por todas é o autor. As datas entram conforme acontecem.
+
+| Atividade | Quando | Como | Por quê |
+|---|---|---|---|
+| Revisar o projeto anterior | A PREENCHER | Comparando com o trabalho da Extensionista II | Definir um escopo possível |
+| Levantar dados | 03/11/2026 | Relatórios oficiais do SINISA | Mostrar números confiáveis |
+| Atualizar requisitos e UML | A PREENCHER | Documentação e Mermaid | Implementar com segurança |
+| Desenvolver a página | Início em 03/11/2026 | Python, Streamlit e GitHub | Entregar a solução |
+| Testar | A PREENCHER | Lista de testes e celular real | Garantir que funciona |
+| Implantar | A PREENCHER | Streamlit Community Cloud | Dar acesso público |
+| Avaliar | A PREENCHER | Sessão e Google Forms | Saber se as pessoas entendem |
+| Ajustar | A PREENCHER | Melhorias a partir das respostas | Evoluir a partir do uso real |
+
+## Riscos
+| Risco | Chance | Plano |
+|---|---|---|
+| Não conseguir moradores de Belém | Média | Confirmar antes de postar a proposta (D1) |
+| Tutoria exigir ação presencial | Média | Adaptar para dados do Rio ou combinar ação presencial; registrar a orientação |
+| Faltar dado de Belém na fonte | Baixa | Trocar o indicador |
+| Página em repouso ou fora do ar no dia | Média | Abrir antes e levar o plano B de rodar localmente |
+| Falta de tempo pelo trabalho | Alta | Manter o escopo; a fase de avaliação não pode ser cortada |
+
+## Registro de decisões
+| Data | Decisão | Motivo |
+|---|---|---|
+| 2026-10-30 | Manter saneamento em Belém | Continuidade exigida pelo manual e decisão do autor |
+| 2026-10-30 | Marcar só o ODS 06 | Critério vale tudo ou nada |
+| 2026-10-30 | Usar Streamlit | Usa o conhecimento em Python e tem publicação gratuita |
+| 2026-10-30 | Manter "implantar" no título | A implantação é obrigatória nesta etapa (manual, p. 19 e 27) |
+| 2026-10-31 | Proposta validada; no trabalho final, título em preto e sem negrito | Único ajuste pedido pelo corretor |
+| 2026-11-03 | Estrutura inicial da página criada (B1) | Seções prontas para receber dados e quiz |
+| 2026-11-03 | Usar a edição mais recente do SINISA; pesquisas anteriores só para comparar | SNIS e SINISA usam critérios diferentes |
+| 2026-11-03 | Mostrar a média do Brasil ao lado de cada número de Belém, da mesma edição | Dá escala ao número; decisão do autor |
+| 2026-11-03 | Indicadores: IAG0001, IES0001, IES2003 e IAG2013 do SINISA 2025 (dados de 2024) | Existem para Belém e Brasil; IES2004 (100%) daria ideia errada |
+| 2026-11-03 | Análise por bairro continua fora; exemplos de bairros só como contexto | Sem dado oficial pronto; montar a partir do Censo levaria muitas horas |
+| 2026-11-03 | Página mostra aviso "dados de 2024, antes da COP30", meta de 2033 (só água e coleta) e 94º lugar no ranking | Decisão do autor; a lei só fixa meta por população atendida, que corresponde a esses dois indicadores |
+| 2026-11-03 | Cada número ganha uma frase do tipo "1 em cada 4 moradores" | Objetivo da proposta: explicar os números em linguagem simples. O valor exato continua na tela |
+| 2026-11-03 | Seção de indicadores feita (B2) | Lê o CSV; barras com o valor escrito, sem depender da cor |
+| 2026-11-03 | Pergunta sobre fontes que medem de jeitos diferentes fica fora do quiz | Decisão do autor: manter o quiz simples |
+| 2026-11-03 | Avaliação à distância, por formulário, com moradores de Belém | Decisão do autor; a solução é digital |

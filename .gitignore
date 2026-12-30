@@ -1,0 +1,14 @@
+# Material privado: nunca vai para o repositório público
+00-material/
+01-proposta/
+04-evidencias/
+05-trabalho-final/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Segredos e configuração local
+.env
+.streamlit/secrets.toml
