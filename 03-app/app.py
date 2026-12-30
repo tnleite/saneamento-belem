@@ -233,14 +233,14 @@ def linha_fonte(ind):
     return f'<div class="fonte">{fonte} <a href="{escape(ind["link_fonte"])}" target="_blank">Ver a fonte</a></div>'
 
 
-def barra(rotulo, valor, cor, meta=None):
-    marca = ""
-    if meta is not None:
-        marca = f'<div class="meta" style="left:{meta}%" title="Meta de 2033: {meta:.0f}%"></div>'
+def barra(rotulo, valor, cor, tracejada=False):
+    # A meta usa barra listrada, para não ser confundida com os números de Belém e do Brasil.
+    fundo = f"repeating-linear-gradient(45deg, {cor} 0 8px, transparent 8px 13px)" if tracejada else cor
+    texto_valor = f"{valor:.0f}%" if tracejada else f"{numero(valor)}%"
     return (
         f'<div class="barra"><div class="barra-txt"><span>{rotulo}</span>'
-        f"<strong>{numero(valor)}%</strong></div>"
-        f'<div class="trilho"><div class="enche" style="width:{valor}%;background:{cor}"></div>{marca}</div></div>'
+        f"<strong>{texto_valor}</strong></div>"
+        f'<div class="trilho"><div class="enche" style="width:{valor}%;background:{fundo}"></div></div></div>'
     )
 
 
@@ -258,7 +258,8 @@ def mostrar_parada(n, p, ind):
     leg_nao = p["legenda_nao"][(total - sim) != 1]
     meta = ind["meta_2033"] if pd.notna(ind["meta_2033"]) else None
     texto_meta = (
-        f"<p class='legenda'>▍ A marca na barra de Belém é a meta da lei para 2033: {p.get('meta_texto', f'{meta:.0f}%')}.</p>"
+        barra("Meta da lei para 2033", meta, "#2e9e5b", tracejada=True)
+        + f"<p class='legenda'>🎯 A lei quer chegar a {p.get('meta_texto', f'{meta:.0f}%')} até 2033.</p>"
         if meta
         else ""
     )
@@ -277,7 +278,7 @@ def mostrar_parada(n, p, ind):
   {gotinha(escape(ind['por_que_importa']), p['humor'])}
   <div class="numeros">
     <div class="tit">📊 Os números de verdade</div>
-    {barra("Belém", ind['valor'], cor, meta)}
+    {barra("Belém", ind['valor'], cor)}
     {barra("Média do Brasil", ind['valor_brasil'], COR_BRASIL)}
     {texto_meta}
     <div class="mede"><strong>O que esse número mede:</strong> {escape(ind['o_que_mede'])}</div>

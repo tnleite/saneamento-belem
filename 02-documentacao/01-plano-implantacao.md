@@ -47,8 +47,8 @@ Um commit por tarefa, com mensagem simples.
 
 ## Fase 6: Avaliação com pessoas (4 h)
 - [x] **E1.** Google Forms criado em 30/12/2026, com as 10 perguntas de `07-avaliacao.md`, anônimo e sem login. Convite enviado por WhatsApp a moradores de Belém.
-- [ ] **E2.** Fazer a sessão com o grupo e guardar as evidências em `04-evidencias/`.
-- [ ] **E3.** Fazer de 1 a 3 melhorias com base no retorno e registrar o antes e depois. Sem isso, o objetivo "ajustar o que for preciso" fica sem prova.
+- [x] **E2.** Avaliação à distância em 30/12/2026: 7 respostas no formulário, guardadas em `04-evidencias/`.
+- [x] **E3.** Melhoria feita a partir da avaliação: meta de 2033 em barra própria, com antes e depois guardados em `04-evidencias/`.
 
 ## Fase 7: Trabalho final (6 h)
 - [x] **F1.** Rascunho escrito em 30/12/2026, com 10 páginas.
