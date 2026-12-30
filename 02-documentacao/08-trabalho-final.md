@@ -36,15 +36,15 @@ Proposta validada em 31/10/2026. Comentário: "A cor das fontes deve ser em pret
 - 10: considerações finais
 
 ## Checklist final (manual, Seção 3.3)
-- [ ] Formatação do modelo mantida e instruções removidas
-- [ ] Texto do título e de todas as respostas em preto e sem negrito (pedido do corretor)
-- [ ] Título transmite a ideia do projeto
-- [ ] Setor condiz com o tema
-- [ ] Tema se enquadra no ODS 06
-- [ ] Objetivos claros, completos e com verbo no infinitivo
-- [ ] Metodologia com diagrama claro da sequência de atividades
-- [ ] Resultados de qualidade e ligados à metodologia
-- [ ] Considerações com aprendizados e dificuldades
-- [ ] Nenhum resultado escrito sem prova
-- [ ] Links abrindo em aba anônima
-- [ ] Até 10 páginas e em PDF
+- [x] Formatação do modelo mantida e instruções removidas
+- [x] Texto do título e de todas as respostas em preto e sem negrito (pedido do corretor)
+- [x] Título transmite a ideia do projeto
+- [x] Setor condiz com o tema
+- [x] Tema se enquadra no ODS 06
+- [x] Objetivos claros, completos e com verbo no infinitivo
+- [x] Metodologia com diagrama claro da sequência de atividades
+- [x] Resultados de qualidade e ligados à metodologia
+- [x] Considerações com aprendizados e dificuldades
+- [x] Nenhum resultado escrito sem prova
+- [x] Links abrindo em aba anônima
+- [x] Até 10 páginas e em PDF
