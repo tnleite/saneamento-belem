@@ -2,7 +2,7 @@
 
 **Objetivo:** saber se moradores de Belém entendem a página e o que precisa melhorar.
 **Grupo:** de 5 a 6 moradores de Belém. O exemplo da professora usou 6 respostas.
-**Formato:** A PREENCHER depois da resposta da tutoria (presencial ou à distância).
+**Formato:** à distância. A pessoa recebe pelo WhatsApp o link da página e o do formulário, usa a página sozinha no celular e responde ao Google Forms (criado em 30/12/2026).
 
 ## Roteiro da sessão (cerca de 15 minutos)
 1. Abrir o link 1 hora antes e conferir se carregou.

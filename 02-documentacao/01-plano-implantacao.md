@@ -46,7 +46,7 @@ Um commit por tarefa, com mensagem simples.
 - [ ] **I2.** Abrir o link em um celular fora do Wi-Fi de casa e tirar print com a data. Essa é a evidência de implantação.
 
 ## Fase 6: Avaliação com pessoas (4 h)
-- [ ] **E1.** Resolver D2 e criar o Google Forms (`07-avaliacao.md`).
+- [x] **E1.** Google Forms criado em 30/12/2026, com as 10 perguntas de `07-avaliacao.md`, anônimo e sem login. Convite enviado por WhatsApp a moradores de Belém.
 - [ ] **E2.** Fazer a sessão com o grupo e guardar as evidências em `04-evidencias/`.
 - [ ] **E3.** Fazer de 1 a 3 melhorias com base no retorno e registrar o antes e depois. Sem isso, o objetivo "ajustar o que for preciso" fica sem prova.
 
