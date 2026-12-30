@@ -66,3 +66,5 @@ O manual pede que o projeto responda a essas perguntas para cada atividade. O re
 | 2026-11-03 | Seção de indicadores feita (B2) | Lê o CSV; barras com o valor escrito, sem depender da cor |
 | 2026-11-03 | Pergunta sobre fontes que medem de jeitos diferentes fica fora do quiz | Decisão do autor: manter o quiz simples |
 | 2026-11-03 | Avaliação à distância, por formulário, com moradores de Belém | Decisão do autor; a solução é digital |
+| 2026-12-30 | Página contada como história ("a viagem da Gotinha"), com figuras simples calculadas a partir dos números oficiais | Pedido do autor: página mais didática, para adultos e crianças. Mesmos dados e fontes |
+| 2026-12-30 | Envio ao GitHub pelo Git, com login pelo navegador | Mais rápido e mantém um commit por tarefa |

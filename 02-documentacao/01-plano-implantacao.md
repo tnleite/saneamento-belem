@@ -37,7 +37,7 @@ Um commit por tarefa, com mensagem simples.
 - [x] **B1.** Estrutura de `03-app/app.py`: título com a pergunta "Você sabe como está o saneamento em Belém?" e as seções.
 - [x] **B2.** Seção de indicadores lendo o CSV, com fonte e ano (RF01 a RF03). Inclui média do Brasil, meta de 2033, ranking e aviso de que os dados são anteriores à COP30. Testada em 03/11/2026 com o teste automático do Streamlit, sem erros.
 - [ ] **B3.** Explicações simples, com revisão do autor (RF04). **Rascunho pronto** nas colunas `frase`, `o_que_mede` e `por_que_importa` do CSV; falta a revisão.
-- [ ] **B4.** Quiz de 5 perguntas baseado nos dados e em fontes confiáveis (RF05 a RF07). O autor revisa cada pergunta.
+- [ ] **B4.** Quiz de 5 perguntas baseado nos dados e em fontes confiáveis (RF05 a RF07). O autor revisa cada pergunta. **Rascunho pronto em 30/12/2026** ("Desafio da Gotinha"), testado com o teste automático do Streamlit; falta a revisão do autor.
 - [ ] **B5.** Testes: lista de `02-requisitos.md`, em celular real e computador. Registrar o resultado.
 - [ ] **B6.** Conferência do Desenho Universal (`05-desenho-universal.md`).
 

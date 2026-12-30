@@ -6,11 +6,88 @@ import streamlit as st
 
 PASTA_DADOS = Path(__file__).parent / "data"
 
-st.set_page_config(page_title="Saneamento em Belém", page_icon="💧", layout="centered")
+st.set_page_config(page_title="A viagem da Gotinha em Belém", page_icon="💧", layout="centered")
 
 
-# Quiz: cada resposta certa vem de um número da página (indicadores.csv).
+# A história: a Gotinha (uma gota d'água) conta a viagem da água em Belém.
+# Cada parada usa um indicador de data/indicadores.csv. As figuras são calculadas
+# a partir do número oficial (por exemplo, 88% de 10 vizinhos = 9 vizinhos).
+PARADAS = [
+    {
+        "id": "perdas",
+        "emoji": "🚧",
+        "titulo": "A estrada de canos",
+        "historia": (
+            "Primeiro, a água do rio passa por uma estação que deixa a água limpa. "
+            "Depois, ela viaja por canos, embaixo das ruas, até as casas. "
+            "Mas no caminho tem vazamentos e ligações irregulares, os famosos “gatos”."
+        ),
+        "figura": "💧",
+        "total": 10,
+        "conta_quem": "chega",  # pinta as gotas que chegam, não as que se perdem
+        "legenda_sim": ("chegou às casas", "chegaram às casas"),
+        "legenda_nao": ("se perdeu no caminho", "se perderam no caminho"),
+        "imagine": "Imagine 10 gotas de água limpa saindo da estação:",
+        "cor": "#e0731a",
+    },
+    {
+        "id": "agua",
+        "emoji": "🚰",
+        "titulo": "Chegou! A água nas casas",
+        "historia": (
+            "A água que chega vai para as torneiras. É com ela que a gente bebe, "
+            "cozinha e toma banho. Mas nem todo mundo em Belém recebe água pela rede."
+        ),
+        "figura": "🧑",
+        "total": 10,
+        "conta_quem": "valor",
+        "legenda_sim": ("recebe água encanada", "recebem água encanada"),
+        "legenda_nao": ("não recebe", "não recebem"),
+        "imagine": "Imagine 10 vizinhos da mesma rua:",
+        "cor": "#1e88d4",
+    },
+    {
+        "id": "coleta",
+        "emoji": "🚽",
+        "titulo": "Depois do banho: para onde vai?",
+        "historia": (
+            "Depois que a gente usa a água, ela fica suja e vira esgoto. "
+            "O certo é o esgoto ir por canos, a rede de esgoto, para longe das casas."
+        ),
+        "figura": "🏠",
+        "total": 4,
+        "conta_quem": "valor",
+        "legenda_sim": ("ligada à rede de esgoto", "ligadas à rede de esgoto"),
+        "legenda_nao": ("sem rede: o esgoto fica perto da casa", "sem rede: o esgoto fica perto da casa"),
+        "imagine": "Imagine 4 casas de Belém:",
+        "cor": "#8a5cd6",
+    },
+    {
+        "id": "tratamento",
+        "emoji": "🌊",
+        "titulo": "De volta ao rio",
+        "historia": (
+            "No fim da viagem, o esgoto deveria passar por outra estação, que limpa a "
+            "água antes de ela voltar para a natureza. Em Belém, isso acontece com pouca água."
+        ),
+        "figura": "🪣",
+        "total": 4,
+        "conta_quem": "valor",
+        "legenda_sim": ("volta tratado", "voltam tratados"),
+        "legenda_nao": ("volta sujo para rios e canais", "voltam sujos para rios e canais"),
+        "imagine": "Imagine 4 baldes de água usada em Belém:",
+        "cor": "#12a08e",
+    },
+]
+
+# Quiz na mesma ordem da história. Cada resposta certa vem de um número da página.
 QUIZ = [
+    {
+        "pergunta": "De cada 10 litros de água tratada em Belém, quantos se perdem antes de chegar às casas?",
+        "opcoes": ["Nenhum", "Cerca de 1", "Quase 6"],
+        "certa": "Quase 6",
+        "explicacao": "A perda foi de 59%, por vazamentos e ligações irregulares. No Brasil foi de 40%.",
+    },
     {
         "pergunta": "Quantos moradores de Belém recebem água encanada?",
         "opcoes": ["Quase 9 em cada 10", "Metade", "1 em cada 4"],
@@ -34,12 +111,6 @@ QUIZ = [
         "explicacao": "Em Belém, só cerca de 25 de cada 100 litros de água usada voltam como esgoto tratado.",
     },
     {
-        "pergunta": "De cada 10 litros de água tratada em Belém, quantos se perdem antes de chegar às casas?",
-        "opcoes": ["Nenhum", "Cerca de 1", "Quase 6"],
-        "certa": "Quase 6",
-        "explicacao": "A perda foi de 59%, por vazamentos e ligações irregulares. No Brasil foi de 40%.",
-    },
-    {
         "pergunta": "Entre as 100 maiores cidades do Brasil, em que lugar Belém ficou no ranking do saneamento?",
         "opcoes": ["10º lugar", "50º lugar", "94º lugar"],
         "certa": "94º lugar",
@@ -47,71 +118,75 @@ QUIZ = [
     },
 ]
 
-# Aparência de cada indicador: ícone, cor e o que cada quadradinho representa.
-VISUAL = {
-    "agua": ("🚰", "#1e88d4", "morador"),
-    "coleta": ("🏠", "#8a5cd6", "morador"),
-    "tratamento": ("🌊", "#12a08e", "litro de água usada"),
-    "perdas": ("💧", "#e0731a", "litro de água tratada"),
-}
 COR_BRASIL = "#8a94a6"
 
 # As cores usam transparência para funcionar no tema claro e no escuro.
 CSS = """
 <style>
 .block-container {padding-top: 2rem; max-width: 760px;}
-.hero {background: linear-gradient(135deg, #0b4f7c 0%, #1683c4 55%, #1f9e96 100%);
-  color: #fff; border-radius: 22px; padding: 30px 26px; margin-bottom: 14px;}
-.hero h1 {color: #fff; font-size: 2.1rem; line-height: 1.2; margin: 0 0 12px; padding: 0;}
-.hero p {color: #eef7ff; font-size: 1.08rem; margin: 0;}
-.chip {display: inline-block; background: rgba(255,255,255,.2); border-radius: 999px;
-  padding: 5px 14px; font-size: .88rem; margin-top: 16px;}
+.hero {background: linear-gradient(160deg, #0b4f7c 0%, #1683c4 55%, #1f9e96 100%);
+  color: #fff; border-radius: 24px; padding: 30px 26px 26px; margin-bottom: 16px; text-align: center;}
+.hero .gota-grande {font-size: 4.2rem; line-height: 1; display: block; margin-bottom: 8px;}
+.hero h1 {color: #fff; font-size: 2.05rem; line-height: 1.2; margin: 0 0 10px; padding: 0;}
+.hero p {color: #eef7ff; font-size: 1.1rem; margin: 0 auto; max-width: 560px;}
+.fala {display: flex; gap: 12px; align-items: flex-start; margin: 16px 0;}
+.fala .quem {font-size: 2.6rem; line-height: 1; flex: 0 0 auto;}
+.balao {background: rgba(30,136,212,.12); border: 1px solid rgba(30,136,212,.3);
+  border-radius: 4px 20px 20px 20px; padding: 12px 16px; font-size: 1.06rem;}
+.balao b.nome {display: block; font-size: .85rem; color: #1e88d4; margin-bottom: 2px;}
+.mapa {display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px;}
+.passo {flex: 1 1 100px; text-align: center; background: rgba(128,128,128,.08);
+  border-radius: 16px; padding: 10px 6px; font-size: .9rem; text-decoration: none !important; color: inherit !important;}
+.passo .e {display: block; font-size: 1.9rem;}
+.passo .n {display: block; font-size: .75rem; opacity: .7;}
 .aviso {border-left: 5px solid #e0a21a; background: rgba(224,162,26,.12);
-  border-radius: 10px; padding: 12px 16px; margin: 10px 0 6px;}
-.card {border: 1px solid rgba(128,128,128,.28); border-radius: 20px; padding: 22px;
-  margin: 18px 0; background: rgba(128,128,128,.04);}
-.card-top {display: flex; align-items: center; gap: 10px; margin-bottom: 12px;}
-.card-top .icone {font-size: 1.7rem;}
-.card-top h3 {margin: 0; padding: 0; font-size: 1.3rem;}
-.destaque {display: flex; flex-wrap: wrap; gap: 22px; align-items: center;}
-.numero {font-size: 3.2rem; font-weight: 800; line-height: 1;}
-.numero small {font-size: 1.4rem;}
-.frase {font-size: 1.12rem; font-weight: 600; flex: 1 1 260px; margin: 0;}
-.waffle {display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px;
-  width: 100%; max-width: 250px;}
-.waffle span {aspect-ratio: 1; border-radius: 4px; background: rgba(128,128,128,.22);}
-.legenda {font-size: .88rem; opacity: .8; margin: 6px 0 0;}
-.barras {margin-top: 18px;}
+  border-radius: 10px; padding: 12px 16px; margin: 12px 0 6px;}
+.parada {border: 1px solid rgba(128,128,128,.28); border-radius: 24px; padding: 22px;
+  margin: 26px 0; background: rgba(128,128,128,.04); border-top: 8px solid var(--cor);}
+.etiqueta {display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--cor);}
+.parada h2 {margin: 2px 0 10px; padding: 0; font-size: 1.55rem;}
+.parada h2 .e {margin-right: 6px;}
+.historia {font-size: 1.08rem; margin: 0 0 16px;}
+.imagine {font-weight: 700; margin: 0 0 8px;}
+.picto {display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 2.4rem; line-height: 1.15;}
+.picto .nao {opacity: .22; filter: grayscale(1);}
+.picto-leg {display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .92rem; margin: 8px 0 0;}
+.picto-leg .nao {opacity: .6;}
+.frase {font-size: 1.2rem; font-weight: 700; margin: 20px 0 0;}
+.numeros {background: rgba(128,128,128,.07); border-radius: 16px; padding: 14px 16px; margin-top: 18px;}
+.numeros .tit {font-weight: 700; margin-bottom: 4px;}
 .barra {margin: 10px 0;}
 .barra-txt {display: flex; justify-content: space-between; font-size: .98rem; margin-bottom: 4px;}
-.trilho {position: relative; height: 16px; border-radius: 999px; background: rgba(128,128,128,.2);}
+.trilho {position: relative; height: 16px; border-radius: 999px; background: rgba(128,128,128,.22);}
 .enche {height: 100%; border-radius: 999px;}
-.meta {position: absolute; top: -5px; bottom: -5px; width: 3px; border-radius: 2px;
-  background: currentColor;}
-.explica {display: grid; gap: 10px; margin-top: 18px;}
-.explica div {background: rgba(128,128,128,.09); border-radius: 12px; padding: 12px 14px;}
-.fonte {font-size: .86rem; opacity: .8; margin-top: 14px;}
-.ranking {border-radius: 20px; padding: 22px; margin: 18px 0;
-  background: rgba(224,115,26,.10); border: 1px solid rgba(224,115,26,.35);}
-.ranking .numero {color: #e0731a;}
-.regua {position: relative; height: 18px; border-radius: 999px; margin: 18px 0 6px;
+.meta {position: absolute; top: -5px; bottom: -5px; width: 3px; border-radius: 2px; background: currentColor;}
+.legenda {font-size: .88rem; opacity: .85; margin: 6px 0 0;}
+.mede {margin-top: 14px; font-size: .98rem;}
+.fonte {font-size: .84rem; opacity: .8; margin-top: 14px;}
+.ranking .numero {font-size: 3.4rem; font-weight: 800; line-height: 1; color: #e0731a;}
+.ranking .numero small {font-size: 1.3rem;}
+.regua {position: relative; height: 18px; border-radius: 999px; margin: 22px 0 6px;
   background: linear-gradient(90deg, #2e9e5b, #e0a21a 55%, #d64545);}
-.regua .ponto {position: absolute; top: -7px; width: 32px; height: 32px; margin-left: -16px;
-  border-radius: 50%; background: #fff; border: 4px solid #e0731a;}
+.regua .ponto {position: absolute; top: -9px; width: 36px; height: 36px; margin-left: -18px;
+  border-radius: 50%; background: #fff; border: 4px solid #e0731a; text-align: center;
+  font-size: 1.1rem; line-height: 28px;}
 .regua-txt {display: flex; justify-content: space-between; font-size: .86rem; opacity: .8;}
 .resultado {border-radius: 20px; padding: 20px; text-align: center; margin: 14px 0;
   background: rgba(30,136,212,.12); border: 1px solid rgba(30,136,212,.35);}
-.resultado .numero {color: #1e88d4;}
+.resultado .numero {font-size: 3rem; font-weight: 800; color: #1e88d4; line-height: 1;}
 div[data-testid="stForm"] {border-radius: 20px; padding: 22px;}
-div[data-testid="stRadio"] label p {font-size: 1.02rem;}
 div[data-testid="stRadio"] > label p {font-weight: 700; font-size: 1.08rem;}
+div[data-testid="stRadio"] label p {font-size: 1.02rem;}
 div[role="radiogroup"] label {padding: 6px 0;}
 </style>
 """
 
 
 def html(conteudo):
-    st.markdown(conteudo, unsafe_allow_html=True)
+    # Tira recuos e linhas vazias: o Markdown leria linha recuada como bloco de código.
+    linhas = (linha.strip() for linha in conteudo.splitlines())
+    st.markdown("\n".join(l for l in linhas if l), unsafe_allow_html=True)
 
 
 def numero(valor):
@@ -121,6 +196,13 @@ def numero(valor):
 
 def carregar_indicadores():
     return pd.read_csv(PASTA_DADOS / "indicadores.csv", dtype={"ano_referencia": str})
+
+
+def gotinha(texto, nome="Gotinha"):
+    return (
+        f'<div class="fala"><span class="quem" aria-hidden="true">💧</span>'
+        f'<div class="balao"><b class="nome">{nome}</b>{texto}</div></div>'
+    )
 
 
 def linha_fonte(ind):
@@ -141,54 +223,63 @@ def barra(rotulo, valor, cor, meta=None):
     )
 
 
-def mostrar_indicador(ind):
-    icone, cor, unidade = VISUAL.get(ind["id"], ("📊", "#1e88d4", "unidade"))
-    cheios = round(ind["valor"])
-    quadrados = "".join(
-        f'<span style="background:{cor}"></span>' if i < cheios else "<span></span>" for i in range(100)
+def mostrar_parada(n, p, ind):
+    cor = p["cor"]
+    total = p["total"]
+    if p["conta_quem"] == "chega":
+        sim = total - round(ind["valor"] / 100 * total)
+    else:
+        sim = round(ind["valor"] / 100 * total)
+    figuras = "".join(
+        f'<span class="{"sim" if i < sim else "nao"}">{p["figura"]}</span>' for i in range(total)
     )
+    leg_sim = p["legenda_sim"][sim != 1]
+    leg_nao = p["legenda_nao"][(total - sim) != 1]
     meta = ind["meta_2033"] if pd.notna(ind["meta_2033"]) else None
-    texto_meta = f"<p class='legenda'>▍ A marca na barra é a meta da lei para 2033: {meta:.0f}%.</p>" if meta else ""
+    texto_meta = (
+        f"<p class='legenda'>▍ A marca na barra de Belém é a meta da lei para 2033: {meta:.0f}%.</p>"
+        if meta
+        else ""
+    )
 
     html(
         f"""
-<div class="card">
-  <div class="card-top"><span class="icone" aria-hidden="true">{icone}</span><h3>{escape(ind['nome_simples'])}</h3></div>
-  <div class="destaque">
-    <div class="numero" style="color:{cor}">{numero(ind['valor'])}<small>%</small></div>
-    <p class="frase">{escape(ind['frase'])}</p>
-  </div>
-  <div style="margin-top:16px">
-    <div class="waffle" role="img" aria-label="{cheios} de 100 quadrados pintados">{quadrados}</div>
-    <p class="legenda">Cada quadradinho é 1 {unidade} de cada 100. Pintados: {cheios}.</p>
-  </div>
-  <div class="barras">
+<div class="parada" id="parada-{n}" style="--cor:{cor}">
+  <span class="etiqueta">Parada {n}</span>
+  <h2><span class="e" aria-hidden="true">{p['emoji']}</span>{p['titulo']}</h2>
+  <p class="historia">{p['historia']}</p>
+  <p class="imagine">{p['imagine']}</p>
+  <div class="picto" role="img" aria-label="{sim} de {total}: {leg_sim}">{figuras}</div>
+  <div class="picto-leg"><span>{p['figura']} {sim} {leg_sim}</span>
+    <span class="nao">{p['figura']} {total - sim} {leg_nao}</span></div>
+  <p class="frase">{escape(ind['frase'])}</p>
+  {gotinha(escape(ind['por_que_importa']))}
+  <div class="numeros">
+    <div class="tit">📊 Os números de verdade</div>
     {barra("Belém", ind['valor'], cor, meta)}
     {barra("Média do Brasil", ind['valor_brasil'], COR_BRASIL)}
     {texto_meta}
+    <div class="mede"><strong>O que esse número mede:</strong> {escape(ind['o_que_mede'])}</div>
+    {linha_fonte(ind)}
   </div>
-  <div class="explica">
-    <div><strong>O que esse número mede:</strong> {escape(ind['o_que_mede'])}</div>
-    <div><strong>Por que importa:</strong> {escape(ind['por_que_importa'])}</div>
-  </div>
-  {linha_fonte(ind)}
 </div>
 """
     )
 
 
-def mostrar_ranking(r):
+def mostrar_ranking(n, r):
     posicao = int(r["valor"])
     html(
         f"""
-<div class="ranking">
-  <div class="card-top"><span class="icone" aria-hidden="true">🏆</span><h3>{escape(r['nome_simples'])}</h3></div>
-  <div class="destaque">
-    <div class="numero">{posicao}º<small> de 100</small></div>
-    <p class="frase">{escape(r['frase'])}</p>
-  </div>
+<div class="parada ranking" id="parada-{n}" style="--cor:#e0731a">
+  <span class="etiqueta">Parada {n}</span>
+  <h2><span class="e" aria-hidden="true">🏆</span>E Belém, como está?</h2>
+  <p class="historia">Um instituto comparou o saneamento das 100 maiores cidades do Brasil.
+  Quanto mais perto do 1º lugar, melhor.</p>
+  <div class="numero">{posicao}º<small> lugar de 100</small></div>
+  <p class="frase">{escape(r['frase'])}</p>
   <div class="regua" role="img" aria-label="Belém está na posição {posicao} de 100">
-    <div class="ponto" style="left:{posicao - 0.5}%"></div>
+    <div class="ponto" style="left:{posicao - 0.5}%" aria-hidden="true">💧</div>
   </div>
   <div class="regua-txt"><span>1º lugar: melhor</span><span>100º lugar: pior</span></div>
   {linha_fonte(r)}
@@ -198,36 +289,58 @@ def mostrar_ranking(r):
 
 
 html(CSS)
-indicadores = carregar_indicadores()
-percentuais = indicadores[indicadores["unidade"] == "%"]
-ranking = indicadores[indicadores["id"] == "ranking"]
+indicadores = carregar_indicadores().set_index("id", drop=False)
+paradas = [p for p in PARADAS if p["id"] in indicadores.index]
+tem_ranking = "ranking" in indicadores.index
 
 html(
     """
 <div class="hero">
+  <span class="gota-grande" aria-hidden="true">💧</span>
   <h1>Você sabe como está o saneamento em Belém?</h1>
-  <p>Saneamento é ter água tratada em casa e um destino seguro para o esgoto.
-  Esta página mostra alguns números oficiais de Belém do Pará e explica,
-  de um jeito simples, o que eles querem dizer.</p>
-  <span class="chip">💧 Números oficiais · dados de 2024</span>
+  <p>Saneamento é ter água limpa em casa e um destino seguro para o esgoto.
+  Venha com a Gotinha descobrir, com números oficiais, como isso funciona em Belém do Pará.</p>
 </div>
-<div class="aviso">Os números são de 2024, antes das obras feitas para a COP30, em novembro
-de 2025. A situação pode ter mudado depois disso.</div>
 """
 )
+html(
+    gotinha(
+        "Oi! Eu sou a Gotinha. Vou te levar numa viagem: do rio até as casas de Belém, "
+        "e de volta para o rio. Em cada parada, eu mostro um número oficial da cidade. Vamos?"
+    )
+)
 
-if not ranking.empty:
-    mostrar_ranking(ranking.iloc[0])
+passos = [(p["emoji"], p["titulo"]) for p in paradas]
+if tem_ranking:
+    passos.append(("🏆", "E Belém, como está?"))
+passos.append(("🧠", "Desafio"))
+html(
+    '<div class="mapa">'
+    + "".join(
+        f'<a class="passo" href="#parada-{i}"><span class="e" aria-hidden="true">{e}</span>'
+        f'<span class="n">Parada {i}</span>{t}</a>'
+        for i, (e, t) in enumerate(passos, start=1)
+    )
+    + "</div>"
+)
+html(
+    '<div class="aviso">Os números são de 2024, antes das obras feitas para a COP30, em novembro '
+    "de 2025. A situação pode ter mudado depois disso.</div>"
+)
 
-st.header("Os números de Belém")
-st.write("Cada número aparece ao lado da média do Brasil, para comparar.")
-if percentuais.empty:
-    st.info("Os números ainda estão sendo levantados nas fontes oficiais.")
-for _, ind in percentuais.iterrows():
-    mostrar_indicador(ind)
+for n, p in enumerate(paradas, start=1):
+    mostrar_parada(n, p, indicadores.loc[p["id"]])
+if tem_ranking:
+    mostrar_ranking(len(paradas) + 1, indicadores.loc["ranking"])
 
-st.header("Teste o que você aprendeu")
-st.write("São 5 perguntas sobre os números acima. Escolha uma resposta em cada uma.")
+html(f'<div id="parada-{len(passos)}"></div>')
+st.header("🧠 Desafio da Gotinha")
+html(
+    gotinha(
+        "Viu só? A água faz uma viagem longa. Quando ela se perde no caminho ou volta suja "
+        "para o rio, a cidade toda perde. Agora, mostre o que você aprendeu: são 5 perguntas!"
+    )
+)
 
 with st.form("quiz"):
     respostas = []
@@ -240,8 +353,8 @@ if enviado:
         st.warning("Responda todas as perguntas antes de ver o resultado.")
     else:
         acertos = sum(r == q["certa"] for q, r in zip(QUIZ, respostas))
-        recado = {5: "Parabéns, acertou tudo!", 4: "Muito bem!", 3: "Bom resultado!"}.get(
-            acertos, "Que tal reler os números e tentar de novo?"
+        recado = {5: "Parabéns, acertou tudo! 🎉", 4: "Muito bem!", 3: "Bom resultado!"}.get(
+            acertos, "Que tal reler a viagem e tentar de novo?"
         )
         html(
             f'<div class="resultado"><div class="numero">{acertos} de {len(QUIZ)}</div>'
@@ -259,5 +372,6 @@ st.write(
     "Os números vêm do SINISA (Sistema Nacional de Informações em Saneamento "
     "Básico), do Ministério das Cidades. É o governo federal que reúne as "
     "informações enviadas pelas cidades e pelas empresas de saneamento. "
-    "A posição no ranking vem do Instituto Trata Brasil."
+    "A posição no ranking vem do Instituto Trata Brasil. A Gotinha é uma "
+    "personagem criada para contar a história; os números são todos oficiais."
 )
