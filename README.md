@@ -2,6 +2,8 @@
 
 Página simples para explicar, em linguagem fácil, como está o saneamento em Belém do Pará. Projeto da Atividade Extensionista III de Engenharia de Software da UNINTER, ligado ao ODS 6 (Água potável e saneamento).
 
+A página conta a viagem da água pela cidade com a ajuda da Gotinha, uma personagem que mostra, em cada parada, um número oficial do SINISA (dados de 2024). No fim, há um quiz de 5 perguntas.
+
 **Página publicada:** A PREENCHER
 
 ## Rodar no computador
