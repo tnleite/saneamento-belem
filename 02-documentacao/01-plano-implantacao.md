@@ -42,7 +42,7 @@ Um commit por tarefa, com mensagem simples.
 - [ ] **B6.** Conferência do Desenho Universal (`05-desenho-universal.md`).
 
 ## Fase 5: Implantação (2 h)
-- [ ] **I1.** Autor: em https://share.streamlit.io, entrar com a conta do GitHub > "Create app" > repositório `saneamento-belem`, branch `main`, arquivo principal `03-app/app.py`. Em "Advanced settings", escolher Python 3.12. Colocar o link no `README.md`.
+- [x] **I1.** Página publicada em 30/12/2026 no Streamlit Community Cloud (repositório `saneamento-belem`, branch `main`, arquivo `03-app/app.py`, Python 3.12): https://tnleite-saneamento-belem-03-appapp-1zcza8.streamlit.app/
 - [ ] **I2.** Abrir o link em um celular fora do Wi-Fi de casa e tirar print com a data. Essa é a evidência de implantação.
 
 ## Fase 6: Avaliação com pessoas (4 h)

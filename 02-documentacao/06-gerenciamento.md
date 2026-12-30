@@ -33,9 +33,9 @@ O manual pede que o projeto responda a essas perguntas para cada atividade. O re
 | Revisar o projeto anterior | A PREENCHER | Comparando com o trabalho da Extensionista II | Definir um escopo possível |
 | Levantar dados | 03/11/2026 | Relatórios oficiais do SINISA | Mostrar números confiáveis |
 | Atualizar requisitos e UML | A PREENCHER | Documentação e Mermaid | Implementar com segurança |
-| Desenvolver a página | Início em 03/11/2026 | Python, Streamlit e GitHub | Entregar a solução |
+| Desenvolver a página | De 03/11/2026 a 30/12/2026 | Python, Streamlit e GitHub | Entregar a solução |
 | Testar | A PREENCHER | Lista de testes e celular real | Garantir que funciona |
-| Implantar | A PREENCHER | Streamlit Community Cloud | Dar acesso público |
+| Implantar | 30/12/2026 | Streamlit Community Cloud | Dar acesso público |
 | Avaliar | A PREENCHER | Sessão e Google Forms | Saber se as pessoas entendem |
 | Ajustar | A PREENCHER | Melhorias a partir das respostas | Evoluir a partir do uso real |
 
@@ -68,3 +68,4 @@ O manual pede que o projeto responda a essas perguntas para cada atividade. O re
 | 2026-11-03 | Avaliação à distância, por formulário, com moradores de Belém | Decisão do autor; a solução é digital |
 | 2026-12-30 | Página contada como história ("a viagem da Gotinha"), com figuras simples calculadas a partir dos números oficiais | Pedido do autor: página mais didática, para adultos e crianças. Mesmos dados e fontes |
 | 2026-12-30 | Envio ao GitHub pelo Git, com login pelo navegador | Mais rápido e mantém um commit por tarefa |
+| 2026-12-30 | Página publicada no Streamlit Community Cloud e conferida: as 5 paradas e o quiz funcionam no link público | Implantação (I1) |

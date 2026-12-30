@@ -4,7 +4,7 @@ Página simples para explicar, em linguagem fácil, como está o saneamento em B
 
 A página conta a viagem da água pela cidade com a ajuda da Gotinha, uma personagem que mostra, em cada parada, um número oficial do SINISA (dados de 2024). No fim, há um quiz de 5 perguntas.
 
-**Página publicada:** A PREENCHER
+**Página publicada:** https://tnleite-saneamento-belem-03-appapp-1zcza8.streamlit.app/
 
 ## Rodar no computador
 Com o [uv](https://docs.astral.sh/uv/) instalado, a partir da raiz do repositório:
