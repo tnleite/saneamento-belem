@@ -61,7 +61,7 @@ flowchart LR
 Este é o diagrama que entra no trabalho final, com as datas reais de cada etapa.
 
 ```mermaid
-flowchart LR
+flowchart TB
     I([Início]) --> A["Revisar o projeto da Extensionista II<br>30/10/2026"]
     A --> C["Atualizar requisitos e UML<br>30/10 a 03/11/2026"]
     C --> B["Levantar dados oficiais<br>03/11/2026"]

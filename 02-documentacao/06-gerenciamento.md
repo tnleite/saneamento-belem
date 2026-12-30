@@ -30,14 +30,14 @@ O manual pede que o projeto responda a essas perguntas para cada atividade. O re
 
 | Atividade | Quando | Como | Por quê |
 |---|---|---|---|
-| Revisar o projeto anterior | A PREENCHER | Comparando com o trabalho da Extensionista II | Definir um escopo possível |
+| Revisar o projeto anterior | 30/10/2026 | Comparando com o trabalho da Extensionista II | Definir um escopo possível |
 | Levantar dados | 03/11/2026 | Relatórios oficiais do SINISA | Mostrar números confiáveis |
-| Atualizar requisitos e UML | A PREENCHER | Documentação e Mermaid | Implementar com segurança |
+| Atualizar requisitos e UML | 30/10 a 03/11/2026 | Documentação e Mermaid | Implementar com segurança |
 | Desenvolver a página | De 03/11/2026 a 30/12/2026 | Python, Streamlit e GitHub | Entregar a solução |
-| Testar | A PREENCHER | Lista de testes e celular real | Garantir que funciona |
+| Testar | 30/12/2026 | Lista de testes e celular real | Garantir que funciona |
 | Implantar | 30/12/2026 | Streamlit Community Cloud | Dar acesso público |
-| Avaliar | A PREENCHER | Sessão e Google Forms | Saber se as pessoas entendem |
-| Ajustar | A PREENCHER | Melhorias a partir das respostas | Evoluir a partir do uso real |
+| Avaliar | 30/12/2026 | Sessão e Google Forms | Saber se as pessoas entendem |
+| Ajustar | 30/12/2026 | Melhorias a partir das respostas | Evoluir a partir do uso real |
 
 ## Riscos
 | Risco | Chance | Plano |

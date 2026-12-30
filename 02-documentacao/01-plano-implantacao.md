@@ -2,7 +2,7 @@
 
 Execute na ordem. A próxima tarefa é a primeira sem marcação cujo responsável esteja disponível. As horas são estimativas, cerca de 30 no total.
 
-**Prazos (conferir no Univirtus):** proposta: A PREENCHER | trabalho final: A PREENCHER
+**Prazos:** proposta: validada em 31/10/2026 | trabalho final: 30/12/2026, até 23h59
 
 ## Decisões pendentes do autor
 | # | Decisão | Por que importa | Bloqueia |
@@ -39,7 +39,7 @@ Um commit por tarefa, com mensagem simples.
 - [ ] **B3.** Explicações simples, com revisão do autor (RF04). **Rascunho pronto** nas colunas `frase`, `o_que_mede` e `por_que_importa` do CSV; falta a revisão.
 - [ ] **B4.** Quiz de 5 perguntas baseado nos dados e em fontes confiáveis (RF05 a RF07). O autor revisa cada pergunta. **Rascunho pronto em 30/12/2026** ("Desafio da Gotinha"), testado com o teste automático do Streamlit; falta a revisão do autor.
 - [ ] **B5.** Testes: lista de `02-requisitos.md`, em celular real e computador. Registrar o resultado.
-- [ ] **B6.** Conferência do Desenho Universal (`05-desenho-universal.md`).
+- [x] **B6.** Conferência do Desenho Universal (`05-desenho-universal.md`), feita em 30/12/2026.
 
 ## Fase 5: Implantação (2 h)
 - [x] **I1.** Página publicada em 30/12/2026 no Streamlit Community Cloud (repositório `saneamento-belem`, branch `main`, arquivo `03-app/app.py`, Python 3.12): https://tnleite-saneamento-belem-03-appapp-1zcza8.streamlit.app/
@@ -51,6 +51,6 @@ Um commit por tarefa, com mensagem simples.
 - [ ] **E3.** Fazer de 1 a 3 melhorias com base no retorno e registrar o antes e depois. Sem isso, o objetivo "ajustar o que for preciso" fica sem prova.
 
 ## Fase 7: Trabalho final (6 h)
-- [ ] **F1.** Escrever o rascunho seguindo `08-trabalho-final.md`.
+- [x] **F1.** Rascunho escrito em 30/12/2026, com 10 páginas.
 - [ ] **F2.** Autor: reescrever com as próprias palavras e conferir o checklist.
 - [ ] **F3.** Autor: gerar o PDF e postar: Univirtus > Trabalhos > Trabalho Final. **Envio único.**
