@@ -36,7 +36,7 @@ Servem para o trabalho final e para as explicações do quiz.
 | Pesquisa | Ano dos dados | O que diz sobre Belém | Cuidado ao comparar |
 |---|---|---|---|
 | Censo IBGE (via Instituto Água e Saneamento) | 2022 | 67,9% com água da rede geral; 59,4% com esgoto ligado à rede geral ou pluvial | É o morador que responde, e o Censo conta rede pluvial. Por isso o número de esgoto fica bem acima do SINISA |
-| Ranking do Saneamento 2026, Instituto Trata Brasil | 2024 (publicado em 18/03/2026) | Belém entre as 20 piores das 100 maiores cidades. Posição exata a conferir: https://tratabrasil.org.br/ranking-do-saneamento-2026/ | Usa o mesmo ano do SINISA 2025, então é a melhor comparação |
+| Ranking do Saneamento 2026, Instituto Trata Brasil | 2024 (publicado em 18/03/2026) | Belém em 94º lugar entre as 100 maiores cidades (tabela-resumo abaixo): https://tratabrasil.org.br/ranking-do-saneamento-2026/ | Usa o mesmo ano do SINISA 2025, então é a melhor comparação |
 | Ranking do Saneamento 2025, Instituto Trata Brasil | 2023 | 95º lugar entre os 100 maiores municípios (InfoMoney) | Ano anterior; mostra que a posição pouco mudou |
 | Artigo do Trata Brasil no aniversário de Belém | Publicado em 12/01/2023, ano dos dados não informado | 76,84% com água, 17,12% com coleta, 3,63% de esgoto tratado, 45,17% de perdas | Dados do SNIS antigo, com critérios diferentes. Não juntar com o SINISA na mesma série |
 

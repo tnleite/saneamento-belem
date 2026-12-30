@@ -23,8 +23,9 @@ Pontos de atenção do Streamlit Community Cloud:
 ```mermaid
 flowchart LR
     M([Morador de Belém])
-    M --> UC1(Consultar indicadores)
-    M --> UC2(Ler explicação simples)
+    M --> UC0(Seguir a história da Gotinha)
+    UC0 -. inclui .-> UC1(Consultar indicadores)
+    UC0 -. inclui .-> UC2(Ler explicação simples)
     M --> UC3(Ver fonte e ano)
     M --> UC4(Responder quiz)
     UC4 -. inclui .-> UC5(Ver explicação da resposta)
@@ -34,16 +35,15 @@ flowchart LR
 ## Atividades do usuário
 ```mermaid
 flowchart TD
-    A([Abre o link no celular]) --> B[Lê a pergunta inicial]
-    B --> C[Vê os indicadores de Belém]
-    C --> D[Lê o que cada número significa]
-    D --> E{Quer fazer o quiz?}
+    A([Abre o link no celular]) --> B[Conhece a Gotinha e o mapa das paradas]
+    B --> C[Passa por uma parada da viagem da água]
+    C --> D[Vê a figura, o número de Belém e do Brasil, a explicação e a fonte]
+    D --> P{Tem mais paradas?}
+    P -- Sim --> C
+    P -- Não --> E{Quer fazer o quiz?}
     E -- Não --> F([Sai da página])
-    E -- Sim --> G[Responde a pergunta]
-    G --> H[Vê a explicação]
-    H --> I{Tem mais perguntas?}
-    I -- Sim --> G
-    I -- Não --> J[Vê o resultado]
+    E -- Sim --> G[Responde as 5 perguntas]
+    G --> J[Vê o resultado e a explicação de cada resposta]
     J --> K{Quer refazer?}
     K -- Sim --> G
     K -- Não --> F
@@ -58,19 +58,19 @@ flowchart LR
 ```
 
 ## Metodologia do projeto
-Este é o diagrama que entra no trabalho final. Antes de entregar, ajuste os prazos para os dias que realmente levou.
+Este é o diagrama que entra no trabalho final, com as datas reais de cada etapa.
 
 ```mermaid
 flowchart LR
-    I([Início]) --> A[Revisar o projeto da Extensionista II]
-    A --> B[Levantar dados oficiais]
-    B --> C[Atualizar requisitos e UML]
-    C --> D[Desenvolver a página e o quiz]
-    D --> E[Testar e revisar o Desenho Universal]
-    E --> F[Implantar a página]
-    F --> G[Avaliar com moradores]
-    G --> H[Ajustar a página]
-    H --> J[Registrar os resultados]
+    I([Início]) --> A["Revisar o projeto da Extensionista II<br>30/10/2026"]
+    A --> C["Atualizar requisitos e UML<br>30/10 a 03/11/2026"]
+    C --> B["Levantar dados oficiais<br>03/11/2026"]
+    B --> D["Desenvolver a página e o quiz<br>03/11 a 30/12/2026"]
+    D --> E["Testar e revisar o Desenho Universal<br>30/12/2026"]
+    E --> F["Implantar a página<br>30/12/2026"]
+    F --> G["Avaliar com moradores<br>30/12/2026"]
+    G --> H["Ajustar a página<br>30/12/2026"]
+    H --> J["Registrar os resultados<br>30/12/2026"]
     J --> K([Fim])
     Z[Gerenciamento e versões no GitHub] -.-> A
     Z -.-> D

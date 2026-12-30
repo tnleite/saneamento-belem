@@ -45,6 +45,7 @@ PARADAS = [
         "figura": "🧑",
         "total": 10,
         "conta_quem": "valor",
+        "meta_texto": "99% dos moradores com água encanada",
         "legenda_sim": ("recebe água encanada", "recebem água encanada"),
         "legenda_nao": ("não recebe", "não recebem"),
         "imagine": "Imagine 10 vizinhos da mesma rua:",
@@ -62,9 +63,10 @@ PARADAS = [
         "figura": "🏠",
         "total": 4,
         "conta_quem": "valor",
-        "legenda_sim": ("ligada à rede de esgoto", "ligadas à rede de esgoto"),
-        "legenda_nao": ("sem rede: o esgoto fica perto da casa", "sem rede: o esgoto fica perto da casa"),
-        "imagine": "Imagine 4 casas de Belém:",
+        "meta_texto": "90% dos moradores com coleta e tratamento de esgoto",
+        "legenda_sim": ("tem a casa ligada à rede de esgoto", "têm a casa ligada à rede de esgoto"),
+        "legenda_nao": ("não tem rede: o esgoto fica perto de casa", "não têm rede: o esgoto fica perto de casa"),
+        "imagine": "Imagine 4 moradores de Belém, cada um na sua casa:",
         "cor": "#8a5cd6",
     },
     {
@@ -80,7 +82,7 @@ PARADAS = [
         "total": 4,
         "conta_quem": "valor",
         "legenda_sim": ("volta tratado", "voltam tratados"),
-        "legenda_nao": ("volta sujo para rios e canais", "voltam sujos para rios e canais"),
+        "legenda_nao": ("não passa por tratamento", "não passam por tratamento"),
         "imagine": "Imagine 4 baldes de água usada em Belém:",
         "cor": "#12a08e",
     },
@@ -107,14 +109,10 @@ QUIZ = [
         "explicacao": "Só 25% dos moradores têm a casa ligada à rede de esgoto. No Brasil são 62%.",
     },
     {
-        "pergunta": "Para onde vai o esgoto que não é tratado?",
-        "opcoes": [
-            "Para os rios e canais da cidade",
-            "Some sozinho no solo",
-            "Volta limpo para as torneiras",
-        ],
-        "certa": "Para os rios e canais da cidade",
-        "explicacao": "Em Belém, só cerca de 25 de cada 100 litros de água usada voltam como esgoto tratado.",
+        "pergunta": "De cada 100 litros de água usados em Belém, quantos voltam para a natureza como esgoto tratado?",
+        "opcoes": ["Quase todos", "Cerca de 75", "Cerca de 25"],
+        "certa": "Cerca de 25",
+        "explicacao": "Em Belém, só cerca de 25 de cada 100 litros voltam tratados. No Brasil são cerca de 52.",
     },
     {
         "pergunta": "Entre as 100 maiores cidades do Brasil, em que lugar Belém ficou no ranking do saneamento?",
@@ -161,7 +159,7 @@ CSS = """
 .picto {display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 2.4rem; line-height: 1.15;}
 .picto .nao {opacity: .22; filter: grayscale(1);}
 .picto-leg {display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .92rem; margin: 8px 0 0;}
-.picto-leg .nao {opacity: .6;}
+.picto-leg .nao {opacity: .8;}
 .frase {font-size: 1.2rem; font-weight: 700; margin: 20px 0 0;}
 .numeros {background: rgba(128,128,128,.07); border-radius: 16px; padding: 14px 16px; margin-top: 18px;}
 .numeros .tit {font-weight: 700; margin-bottom: 4px;}
@@ -260,7 +258,7 @@ def mostrar_parada(n, p, ind):
     leg_nao = p["legenda_nao"][(total - sim) != 1]
     meta = ind["meta_2033"] if pd.notna(ind["meta_2033"]) else None
     texto_meta = (
-        f"<p class='legenda'>▍ A marca na barra de Belém é a meta da lei para 2033: {meta:.0f}%.</p>"
+        f"<p class='legenda'>▍ A marca na barra de Belém é a meta da lei para 2033: {p.get('meta_texto', f'{meta:.0f}%')}.</p>"
         if meta
         else ""
     )
@@ -390,7 +388,12 @@ if enviado:
                 st.success(f"**{i}. Certo!** {q['explicacao']}")
             else:
                 st.error(f"**{i}. A resposta certa é: {q['certa']}.** {q['explicacao']}")
-        st.caption("Para tentar de novo, mude as respostas e clique outra vez em “Ver meu resultado”.")
+        st.caption("Você pode mudar as respostas e clicar outra vez em “Ver meu resultado”.")
+
+if st.button("🔄 Começar o desafio de novo", use_container_width=True):
+    for i in range(1, len(QUIZ) + 1):
+        st.session_state.pop(f"q{i}", None)
+    st.rerun()
 
 st.header("De onde vêm os dados")
 st.write(
